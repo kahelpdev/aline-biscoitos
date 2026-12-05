@@ -1,0 +1,187 @@
+/* Aba Natal: o catálogo da Aline em versão de site. Vinho só nesta página; tokens base vêm de estilo.css. */
+.nt{
+  --f-titulo:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-texto:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --nt-vinho:#A3141E;
+  --nt-vinho-escuro:#7A0E16;
+  --nt-vinho-claro:#F7E6E4;
+  --nt-creme:var(--acucar,#FDFBF7);
+  --nt-oliva:var(--oliva,#3A3923);
+  --nt-tinta:var(--tinta,#1D1C15);
+  --nt-suave:color-mix(in srgb,var(--nt-tinta) 74%,var(--nt-creme));
+  --nt-gut:clamp(20px,4.5vw,64px);
+  --nt-larg:1240px;
+  --nt-raio:28px;
+  --nt-sombra:0 1px 2px rgb(122 14 22/.08),0 10px 24px -10px rgb(122 14 22/.18),0 30px 60px -30px rgb(58 57 35/.28);
+  --nt-mola:cubic-bezier(.16,1,.3,1);
+  font-family:var(--f-texto);
+  background:var(--nt-creme);
+  color:var(--nt-tinta);
+}
+.nt h1,.nt h2,.nt h3{font-family:var(--f-titulo);font-variation-settings:"SOFT" 60}
+.nt h2{font-size:clamp(2.4rem,1.5rem + 3.4vw,4.6rem);font-weight:400;line-height:1;letter-spacing:-.02em}
+.nt h2 em{font-style:italic;color:var(--nt-vinho)}
+.nt :focus-visible{outline:2px solid var(--nt-vinho);outline-offset:3px}
+.nt ::selection{background:var(--nt-vinho);color:#fff}
+.nt-ico{width:1.2em;height:1.2em;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.nt-pular{position:absolute;left:16px;top:-80px;z-index:60;background:var(--nt-vinho);color:#fff;padding:12px 20px;border-radius:999px}
+.nt-pular:focus{top:12px}
+
+/* cabeçalho */
+.nt-nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--nt-creme) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--nt-vinho) 14%,transparent)}
+.nt-nav-in{display:flex;align-items:center;gap:24px;min-height:72px;width:min(var(--nt-larg),100% - 2*var(--nt-gut));margin-inline:auto}
+.nt-logo{display:inline-block;flex:none;border-radius:10px}
+.nt-logo img{width:clamp(132px,14vw,176px);aspect-ratio:3/1;height:auto;object-fit:cover}
+.nt-nav-l{display:flex;gap:4px;margin-left:auto}
+.nt-nav-l a{padding:10px 16px;border-radius:999px;text-decoration:none;font-size:.95rem;font-weight:500;color:var(--nt-tinta);transition:background-color 200ms ease-out,color 200ms ease-out}
+.nt-nav-l a:hover{background:var(--nt-vinho-claro)}
+.nt-nav-l a[aria-current=page]{background:var(--nt-vinho);color:#fff}
+@media (max-width:640px){.nt-so-largo{display:none}.nt-nav-l a{padding:10px 14px}}
+
+/* botões em pílula */
+.nt-bts{display:flex;flex-wrap:wrap;gap:12px}
+.nt-bt{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:.8em 1.7em;border:1.5px solid transparent;border-radius:999px;font:600 .98rem/1.2 var(--f-texto);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background-color 200ms ease-out,color 200ms ease-out,border-color 200ms ease-out,transform 140ms ease-out}
+.nt-bt:active,.nt-pedir:active{transform:scale(.96)}
+.nt-bt-1{background:var(--nt-vinho);color:#fff;box-shadow:0 10px 24px -12px rgb(163 20 30/.6)}
+.nt-bt-1:hover{background:var(--nt-vinho-escuro)}
+.nt-bt-2{border-color:color-mix(in srgb,var(--nt-vinho) 45%,transparent);color:var(--nt-vinho-escuro)}
+.nt-bt-2:hover{background:var(--nt-vinho-claro);border-color:var(--nt-vinho)}
+.nt-bt-claro{background:#fff;color:var(--nt-vinho-escuro)}
+.nt-bt-claro:hover{background:var(--nt-vinho-claro)}
+
+/* herói: palavra gigante (camada 1) atrás da foto em arco (camada 2) */
+.nt-heroi{position:relative;overflow:clip;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"palavra foto" "texto foto";align-items:end;column-gap:clamp(24px,4vw,64px);width:min(1440px,100%);margin-inline:auto;padding:clamp(24px,4vw,56px) var(--nt-gut) clamp(56px,7vw,104px)}
+.nt-heroi::before{content:"";position:absolute;inset:auto -10% -30% 30%;height:70%;background:radial-gradient(closest-side,rgb(163 20 30/.10),transparent);pointer-events:none}
+.nt-palavra{grid-area:palavra;position:relative;z-index:1;margin:0 -45% 0 0;font-size:clamp(4.5rem,1rem + 19vw,21rem);font-weight:400;font-style:italic;line-height:.82;letter-spacing:-.045em;color:var(--nt-vinho);font-variation-settings:"SOFT" 100,"opsz" 144;white-space:nowrap}
+.nt-camada{display:block}
+.nt-heroi-foto{grid-area:foto;position:relative;z-index:2;margin:0;align-self:center}
+.nt-heroi-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;border-radius:999px 999px var(--nt-raio) var(--nt-raio);background:var(--nt-vinho-claro);box-shadow:var(--nt-sombra)}
+.nt-heroi-t{grid-area:texto;position:relative;z-index:3;display:grid;gap:24px;padding-top:clamp(20px,3vw,40px);max-width:34rem}
+.nt-kicker{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--nt-vinho-escuro)}
+.nt-kicker::before{content:"";width:28px;height:2px;background:var(--nt-vinho);flex:none}
+.nt-lead{font-size:clamp(1.06rem,1rem + .35vw,1.25rem);line-height:1.6;color:var(--nt-suave);max-width:44ch;text-wrap:pretty}
+@media (max-width:759px){
+  .nt-heroi{grid-template-columns:minmax(0,1fr);grid-template-areas:"palavra" "foto" "texto"}
+  .nt-palavra{margin:0;font-size:min(31vw,9rem)}
+  /* a foto sobe por cima do pé da palavra */
+  .nt-heroi-foto{width:min(76%,360px);justify-self:end;margin-top:calc(min(31vw,9rem) * -.45)}
+}
+
+/* fita listrada, eco das bengalas e presentes da capa do catálogo */
+.nt-fita{height:12px;background:repeating-linear-gradient(-45deg,var(--nt-vinho) 0 10px,#fff 10px 20px)}
+
+/* catálogo */
+.nt-cat{background:color-mix(in srgb,var(--manteiga,#EEE6CF) 38%,var(--nt-creme));padding:clamp(72px,9vw,136px) 0}
+.nt-cab{display:grid;gap:20px;width:min(var(--nt-larg),100% - 2*var(--nt-gut));margin:0 auto clamp(40px,5vw,72px)}
+.nt-cab .nt-lead{max-width:48ch}
+.nt-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,5vw,64px) clamp(20px,3vw,40px);width:min(var(--nt-larg),100% - 2*var(--nt-gut));margin-inline:auto;counter-reset:nt}
+@media (min-width:700px){
+  .nt-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nt-card:nth-child(even){margin-top:clamp(48px,7vw,112px)}
+}
+.nt-card{counter-increment:nt}
+.nt-card article{container-type:inline-size;position:relative;height:100%;display:flex;flex-direction:column}
+.nt-foto{position:relative;margin:0;aspect-ratio:4/5;border-radius:var(--nt-raio);overflow:hidden;background:var(--nt-vinho-claro);box-shadow:var(--nt-sombra)}
+.nt-foto::before{content:counter(nt,decimal-leading-zero);position:absolute;z-index:1;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:rgb(253 251 247/.92);font:700 .78rem/1 var(--f-texto);letter-spacing:.08em;color:var(--nt-vinho-escuro)}
+.nt-foto img{width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--nt-mola)}
+@media (hover:hover){.nt-card article:hover .nt-foto img{transform:scale(1.04)}}
+.nt-sem-foto{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#C21F2B,var(--nt-vinho) 45%,var(--nt-vinho-escuro))}
+.nt-sem-foto .nt-ico{width:34%;height:auto;color:#fff;stroke-width:1.1;opacity:.92}
+
+/* faixa vinho do catálogo: cantos de cima arredondados, nome e preço | descrição */
+.nt-faixa{position:relative;z-index:2;flex:1;margin:-36px 0 0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;padding:24px 22px 22px;background:var(--nt-vinho);color:#fff;border-radius:26px 26px 14px 14px;box-shadow:0 -12px 30px -18px rgb(122 14 22/.55)}
+.nt-faixa h3{font-size:clamp(1.55rem,1.3rem + 1vw,1.95rem);font-weight:500;line-height:1.05;letter-spacing:-.01em;margin-bottom:10px;text-wrap:balance}
+.nt-preco{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nt-preco + .nt-preco{margin-top:2px}
+.nt-preco b{font:700 1.3rem/1.25 var(--f-texto);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nt-preco span{font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.86)}
+.nt-fa-d{display:grid;gap:10px;align-content:start;padding-top:16px;border-top:1px solid rgb(255 255 255/.6);font-size:.98rem;line-height:1.55}
+.nt-obs{font-size:.9rem;color:rgb(255 255 255/.9)}
+.nt-med{font-weight:700;font-size:.92rem}
+@container (min-width:420px){
+  .nt-faixa{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:0}
+  .nt-fa-e{padding-right:20px}
+  .nt-fa-d{padding:2px 0 2px 20px;border-top:0;border-left:1px solid rgb(255 255 255/.75)}
+  .nt-pedir,.nt-esg-txt{grid-column:1/-1}
+}
+.nt-pedir{justify-self:start;display:inline-flex;align-items:center;gap:.55em;min-height:44px;margin-top:4px;padding:.6em 1.4em;border-radius:999px;background:#fff;color:var(--nt-vinho-escuro);font-weight:700;font-size:.95rem;text-decoration:none;transition:background-color 200ms ease-out,transform 140ms ease-out}
+.nt-pedir:hover{background:var(--nt-vinho-claro)}
+.nt-faixa :focus-visible{outline-color:#fff}
+.nt-esg-txt{justify-self:start;margin-top:4px;padding:.5em 1.2em;border:1px dashed rgb(255 255 255/.7);border-radius:999px;font-weight:700;font-size:.88rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* selo circular e etiqueta de quantidade mínima */
+.nt-selo{position:absolute;z-index:2;top:18px;right:18px;width:clamp(88px,22%,112px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--nt-vinho);color:#fff;font:italic 500 clamp(1rem,.9rem + .4vw,1.2rem)/1 var(--f-titulo);rotate:-12deg;box-shadow:inset 0 0 0 5px var(--nt-vinho),inset 0 0 0 6.5px rgb(255 255 255/.75),0 12px 26px -10px rgb(122 14 22/.6)}
+.nt-esgotado .nt-foto img{filter:saturate(.7)}
+.nt-etiqueta{position:absolute;z-index:2;left:16px;bottom:52px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--nt-vinho-escuro);font-weight:700;font-size:.85rem;box-shadow:0 8px 20px -10px rgb(29 28 21/.5)}
+
+/* mais fotos: faixa horizontal com rolagem por encaixe */
+.nt-mais-sec{padding:clamp(72px,9vw,136px) 0 clamp(64px,8vw,112px)}
+.nt-mais{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(168px,22vw,260px);gap:clamp(12px,1.6vw,20px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--nt-gut);padding:8px var(--nt-gut) 20px;scrollbar-width:thin;scrollbar-color:var(--nt-vinho) transparent}
+.nt-mais li{scroll-snap-align:start}
+.nt-mais li:nth-child(odd){padding-top:clamp(20px,3vw,40px)}
+.nt-mi{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--nt-vinho-claro);box-shadow:var(--nt-sombra)}
+.nt-mi img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--nt-mola)}
+@media (hover:hover){.nt-mi:hover img{transform:scale(1.05)}}
+
+/* foto ampliada */
+.nt-lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:40px 72px;border:0;background:transparent;color:#fff}
+.nt-lb[open]{display:grid;place-items:center}
+.nt-lb::backdrop{background:rgb(40 6 9/.92)}
+.nt-lb-f{margin:0;display:grid;gap:16px;justify-items:center;max-height:100%}
+.nt-lb-img{max-width:min(100%,820px);max-height:calc(100dvh - 140px);width:auto;height:auto;border-radius:18px;object-fit:contain}
+.nt-lb-leg{font-size:.95rem;text-align:center;max-width:60ch;text-wrap:balance;color:rgb(255 255 255/.9)}
+.nt-lb-b{position:fixed;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:999px;background:#fff;color:var(--nt-vinho-escuro);cursor:pointer;transition:background-color 200ms ease-out,transform 140ms ease-out}
+.nt-lb-b:hover{background:var(--nt-vinho-claro)}
+.nt-lb-b:active{transform:scale(.96)}
+.nt-lb :focus-visible{outline-color:#fff}
+.nt-lb-fechar{top:20px;right:20px}
+.nt-lb-ant{left:20px;top:50%;translate:0 -50%}
+.nt-lb-prox{right:20px;top:50%;translate:0 -50%}
+@media (max-width:640px){
+  .nt-lb{padding:72px 16px 88px}
+  .nt-lb-img{max-height:calc(100dvh - 200px)}
+  .nt-lb-ant,.nt-lb-prox{top:auto;bottom:20px;translate:none}
+  .nt-lb-ant{left:calc(50% - 60px)}
+  .nt-lb-prox{right:calc(50% - 60px)}
+}
+
+/* chamada final em vinho */
+.nt-final{display:grid;justify-items:center;gap:20px;text-align:center;background:var(--nt-vinho);color:#fff;padding:clamp(72px,9vw,128px) var(--nt-gut)}
+.nt-final h2 em{color:#fff;font-weight:300}
+.nt-final p{font-size:clamp(1.06rem,1rem + .35vw,1.25rem);color:rgb(255 255 255/.9);max-width:40ch}
+.nt-final :focus-visible{outline-color:#fff}
+
+/* rodapé */
+.nt-rod{background:var(--nt-oliva);color:var(--nt-creme)}
+.nt-rod-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px;width:min(var(--nt-larg),100% - 2*var(--nt-gut));margin-inline:auto;padding:clamp(56px,7vw,96px) 0 40px}
+.nt-rod-marca{display:grid;gap:16px;align-content:start}
+.nt-rod-marca p{max-width:32ch;color:color-mix(in srgb,var(--nt-creme) 82%,var(--nt-oliva))}
+.nt-logo-selo{justify-self:start;background:var(--nt-creme);padding:6px 10px}
+.nt-rod ul{display:grid;gap:12px}
+.nt-rod a{text-underline-offset:.22em;text-decoration-color:rgb(253 251 247/.4)}
+.nt-rod a:hover{text-decoration-color:currentColor}
+.nt-rod :focus-visible{outline-color:var(--nt-creme)}
+.nt-rod-f{width:min(var(--nt-larg),100% - 2*var(--nt-gut));margin-inline:auto;padding:20px 0 32px;border-top:1px solid rgb(253 251 247/.18);font-size:.9rem;color:color-mix(in srgb,var(--nt-creme) 75%,var(--nt-oliva))}
+@media (max-width:760px){.nt-rod-g{grid-template-columns:minmax(0,1fr)}}
+
+/* movimento: só transform/opacity, tudo desligado por prefers-reduced-motion */
+@media (prefers-reduced-motion:no-preference){
+  /* revelação no scroll: CSS scroll-driven quando existe */
+  @supports (animation-timeline:view()){
+    .nt-rev{animation:nt-sobe linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  }
+  /* sem suporte: js/natal.js marca .nt-vis com IntersectionObserver */
+  @supports not (animation-timeline:view()){
+    .js .nt-rev{transition:opacity 700ms var(--nt-mola),transform 700ms var(--nt-mola)}
+    .js .nt-rev:not(.nt-vis){opacity:0;transform:translateY(32px)}
+  }
+  /* parallax de 2 camadas no herói (sem suporte: rAF em js/natal.js) */
+  @supports (animation-timeline:scroll()){
+    .nt-camada{animation:nt-par linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    .nt-palavra .nt-camada{--nt-desl:16vh}
+    .nt-heroi-foto .nt-camada{--nt-desl:-7vh}
+  }
+}
+@keyframes nt-sobe{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes nt-par{to{transform:translateY(var(--nt-desl,0))}}
