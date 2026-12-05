@@ -28,7 +28,7 @@
       <a href="#cardapio">Cardápio</a>
       <a href="#presentes">Presentes</a>
       <a href="#como-pedir">Como pedir</a>
-      <a href="natal.html">Natal</a>
+      <a class="nav-natal" href="natal.html">Natal</a>
     </nav>
     <button class="nav-b" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
@@ -59,26 +59,45 @@
     </div>
   </section>
 
-  <!-- 2. marquee de sabores em outline -->
-  <section class="letreiro" aria-labelledby="vitrine-titulo">
-    <h2 id="vitrine-titulo" class="oc">Saindo do forno</h2>
-    <div class="lt-janela">
-      <div class="lt" aria-hidden="true">
-        <div class="lt-f"><span>Tradicional</span><span>Fubá com erva-doce</span><span>Coco</span><span>Laranja</span><span>Chocolate</span><span>Casadinho de goiabada</span><span>Brigadeiro</span><span>Beijinho</span><span>Doce de leite</span><span>Petit four</span></div>
-        <div class="lt-f"><span>Tradicional</span><span>Fubá com erva-doce</span><span>Coco</span><span>Laranja</span><span>Chocolate</span><span>Casadinho de goiabada</span><span>Brigadeiro</span><span>Beijinho</span><span>Doce de leite</span><span>Petit four</span></div>
+  <!-- 1b. destaque de Natal: leva para natal.html -->
+  <section id="natal-destaque" class="dn" aria-labelledby="dn-titulo">
+    <div class="dn-g">
+      <div class="dn-t rev">
+        <h2 id="dn-titulo">O Natal <em>já está no forno</em></h2>
+        <p class="lead">Saquinhos, caixas, cartões e potes com biscoitos sabor panetone ou decorados com glacê real. São 12 itens no catálogo, a partir de R$ 5.</p>
+        <a class="bt dn-bt" href="natal.html">Ver o catálogo de Natal</a>
+        <p class="dn-nota">O Cubo Natalino já esgotou. Encomende os outros com antecedência.</p>
+      </div>
+      <div class="dn-fotos rev">
+        <img class="dn-f1" src="img/natal/noel-decorado-glace.webp" width="670" height="1200" alt="Biscoito de Papai Noel decorado com glacê real, solto e embalado" loading="lazy">
+        <img src="img/natal/caixa-casadinhos-ho-ho-ho.webp" width="670" height="1200" alt="Caixa Ho Ho Ho aberta com casadinhos de goiabada, ao lado de outra fechada" loading="lazy">
+        <img src="img/natal/pote-biscoitos-natal.webp" width="670" height="1200" alt="Dois potes de vidro com tampa de bambu, fitas dourada e vermelha, e biscoitos sabor panetone" loading="lazy">
       </div>
     </div>
-    <button class="lt-p" type="button" data-pausa aria-pressed="false" aria-label="Pausar o movimento">
-      <svg class="ico i-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
-      <svg class="ico i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
-    </button>
+  </section>
+
+  <!-- 2. faixa fixa de sabores -->
+  <section class="letreiro" aria-labelledby="vitrine-titulo">
+    <h2 id="vitrine-titulo">Saindo do forno</h2>
+    <ul class="sabores">
+      <li>Tradicional</li>
+      <li>Fubá com erva-doce</li>
+      <li>Coco</li>
+      <li>Laranja</li>
+      <li>Chocolate</li>
+      <li>Casadinho de goiabada</li>
+      <li>Brigadeiro</li>
+      <li>Beijinho</li>
+      <li>Doce de leite</li>
+      <li>Petit four</li>
+    </ul>
   </section>
 
   <!-- 3. cardápio: foto fixa que troca + lista com preços -->
   <section id="cardapio" class="cd" aria-labelledby="cardapio-titulo">
     <header class="cab grade">
       <h2 id="cardapio-titulo" class="rev">Cardápio</h2>
-      <p class="lead rev">Preços do catálogo atual. Catálogo de Natal e personalizados no <a href="https://linktr.ee/alinebiscoitos" target="_blank" rel="noopener">link de catálogos</a>.</p>
+      <p class="lead rev">Preços do catálogo atual. Veja o <a href="natal.html">catálogo de Natal</a>; personalizados no <a href="https://linktr.ee/alinebiscoitos" target="_blank" rel="noopener">link de catálogos</a>.</p>
     </header>
     <div class="cd-g grade">
       <div class="cd-fotos" data-ativo="0" aria-hidden="true">
@@ -98,6 +117,7 @@
             <li><span>Laranja</span><b>R$ 24</b></li>
             <li><span>Chocolate</span><b>R$ 25</b></li>
           </ul>
+          <a class="bt bt-2 cd-pedir" href="https://wa.me/5516997989248" target="_blank" rel="noopener" data-pedir="Linha Café"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedir Linha Café</a>
         </section>
         <section class="cd-grupo" data-i="1" aria-labelledby="cd-casadinhos">
           <img class="cd-foto-m" src="img/casadinhos-goiabada-cortado.webp" width="676" height="1200" alt="Casadinhos de goiabada, um deles cortado ao meio mostrando o recheio" loading="lazy">
@@ -110,6 +130,7 @@
             <li><span>Beijinho</span><b>R$ 13</b></li>
             <li><span>Doce de leite</span><b>R$ 13</b></li>
           </ul>
+          <a class="bt bt-2 cd-pedir" href="https://wa.me/5516997989248" target="_blank" rel="noopener" data-pedir="Casadinhos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedir Casadinhos</a>
         </section>
         <section class="cd-grupo" data-i="2" aria-labelledby="cd-petit">
           <img class="cd-foto-m" src="img/petit-four-prato.webp" width="676" height="1200" alt="Prato com petit four de bico recheados com goiabada" loading="lazy">
@@ -122,6 +143,7 @@
             <li><span>Flocos com chocolate</span></li>
           </ul>
           <p class="cd-preco">Preço por tamanho no WhatsApp</p>
+          <a class="bt bt-2 cd-pedir" href="https://wa.me/5516997989248" target="_blank" rel="noopener" data-pedir="Petit Four"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedir Petit Four</a>
         </section>
       </div>
     </div>
@@ -159,17 +181,7 @@
     </div>
   </section>
 
-  <!-- 6. como pedir -->
-  <section id="como-pedir" class="passos" aria-labelledby="passos-titulo">
-    <header class="cab grade"><h2 id="passos-titulo" class="rev">Como <em>pedir</em></h2></header>
-    <ol class="ps-g grade">
-      <li class="rev"><span class="ps-n" aria-hidden="true">1</span><h3>Escolha no catálogo</h3><p>Veja os sabores e preços no cardápio acima ou nos catálogos do link.</p></li>
-      <li class="rev"><span class="ps-n" aria-hidden="true">2</span><h3>Chame no WhatsApp</h3><p>Mande os sabores e a quantidade que você quer.</p></li>
-      <li class="rev"><span class="ps-n" aria-hidden="true">3</span><h3>Combine a retirada ou a entrega</h3><p>Data e forma de receber ficam acertadas na conversa.</p></li>
-    </ol>
-  </section>
-
-  <!-- 7. galeria em masonry com foto ampliada -->
+  <!-- 6. galeria em masonry com foto ampliada -->
   <section id="fotos" class="galeria" aria-labelledby="fotos-titulo">
     <header class="cab grade"><h2 id="fotos-titulo" class="rev">Da assadeira <em>ao pacote</em></h2></header>
     <ul class="gl" aria-label="Fotos dos biscoitos. Toque para ampliar.">
@@ -197,6 +209,16 @@
     </dialog>
   </section>
 
+  <!-- 7. como pedir: leva direto ao formulário -->
+  <section id="como-pedir" class="passos" aria-labelledby="passos-titulo">
+    <header class="cab grade"><h2 id="passos-titulo" class="rev">Como <em>pedir</em></h2></header>
+    <ol class="ps-g grade">
+      <li class="rev"><span class="ps-n" aria-hidden="true">1</span><h3>Escolha no catálogo</h3><p>Veja os sabores e preços no cardápio acima ou nos catálogos do link.</p></li>
+      <li class="rev"><span class="ps-n" aria-hidden="true">2</span><h3>Chame no WhatsApp</h3><p>Mande os sabores e a quantidade que você quer.</p></li>
+      <li class="rev"><span class="ps-n" aria-hidden="true">3</span><h3>Combine a retirada ou a entrega</h3><p>Data e forma de receber ficam acertadas na conversa.</p></li>
+    </ol>
+  </section>
+
   <!-- 8. contato -->
   <section id="contato" class="contato" aria-labelledby="contato-titulo">
     <div class="ct-g grade">
@@ -210,9 +232,9 @@
       </div>
       <form class="ct" data-destino="5516997989248" novalidate>
         <div class="campo"><label for="contato-1">Nome</label><input id="contato-1" name="nome" type="text" autocomplete="name" required></div>
-        <div class="campo"><label for="contato-3">O que deseja</label><select id="contato-3" name="pedido"><option>Linha Café</option><option>Casadinhos</option><option>Petit Four</option><option>Biscoitos personalizados</option><option>Natal</option><option>Outro</option></select></div>
-        <div class="campo"><label for="contato-5">Sabores e quantidade</label><input id="contato-5" name="sabores" type="text" autocomplete="off"></div>
-        <div class="campo"><label for="contato-4">Data para receber</label><input id="contato-4" name="data" type="date" autocomplete="off"></div>
+        <div class="campo"><label for="contato-3">O que deseja</label><select id="contato-3" name="pedido" required data-erro="Escolha o que deseja encomendar."><option value="">Escolha uma opção</option><option>Natal</option><option>Linha Café</option><option>Casadinhos</option><option>Petit Four</option><option>Biscoitos personalizados</option><option>Outro</option></select></div>
+        <div class="campo"><label for="contato-5">Sabores e quantidade</label><input id="contato-5" name="sabores" type="text" autocomplete="off" aria-describedby="contato-5-dica"><p class="dica" id="contato-5-dica">Ex.: 2 pacotes de Linha Café coco</p></div>
+        <div class="campo"><label for="contato-4">Data para receber</label><input id="contato-4" name="data" type="date" autocomplete="off" data-erro="Escolha uma data a partir de hoje."></div>
         <button class="bt bt-1" type="submit">Enviar pelo WhatsApp</button>
         <p class="aviso" role="status"></p>
       </form>
