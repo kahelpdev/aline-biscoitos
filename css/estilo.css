@@ -9,6 +9,10 @@
   --folha-escura:#5F5A3D; /* rótulos pequenos e hovers (AA sobre creme) */
   --manteiga:#EEE6CF;     /* acento de superfície */
   --tinta:#1D1C15;
+  /* vinho: acento só do destaque de Natal e da pílula do menu (mesmos valores de natal.css) */
+  --vinho:#A3141E;
+  --vinho-escuro:#7A0E16;
+  --vinho-claro:#F7E6E4;
   --creme:color-mix(in srgb,var(--manteiga) 42%,var(--acucar));
   --tinta-suave:color-mix(in srgb,var(--oliva) 80%,var(--acucar));
   --linha:color-mix(in srgb,var(--folha) 38%,transparent);
@@ -106,20 +110,13 @@ body.no-heroi .whats{opacity:0;translate:0 12px;pointer-events:none;visibility:h
 .heroi-t{position:relative;z-index:2;display:grid;gap:var(--e-3)}
 .heroi h1{font-size:var(--t-3);max-width:13ch}
 
-/* 2. letreiro em outline */
-.letreiro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--e-2);padding:clamp(24px,3vw,40px) var(--m) clamp(24px,3vw,40px) 0;border-block:1px solid var(--linha)}
-.lt-janela{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
-.lt{display:flex;width:max-content}
-.lt-f{display:flex}
-.lt-f span{display:flex;align-items:center;gap:clamp(28px,3vw,56px);padding-right:clamp(28px,3vw,56px);font-family:var(--f-titulo);font-style:italic;font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(2.75rem,8vw,7rem);line-height:1.1;white-space:nowrap;color:var(--oliva)}
-@supports (-webkit-text-stroke:1px black){.lt-f span{color:transparent;-webkit-text-stroke:1.2px var(--oliva)}}
-.lt-f span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--folha);flex:none}
-.lt-p{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--linha);border-radius:var(--raio-pilula);background:var(--acucar);color:var(--oliva);cursor:pointer;transition:background-color var(--t-cor),transform 120ms ease-out}
-.lt-p:hover{background:var(--creme)}
-.lt-p:active{transform:scale(.96)}
-.lt-p .ico{width:16px;height:16px}
-.lt-p .i-play,.lt-p[aria-pressed=true] .i-pausa{display:none}
-.lt-p[aria-pressed=true] .i-play{display:block}
+/* 2. faixa fixa de sabores, folhinha do herói entre eles */
+.letreiro{display:grid;justify-items:center;gap:var(--e-3);padding:clamp(48px,7vw,96px) var(--m);background:var(--acucar);border-block:1px solid var(--linha);text-align:center}
+.letreiro h2{font-size:var(--t-5);font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144;line-height:1.3;letter-spacing:0;color:var(--folha-escura)}
+.sabores{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:clamp(14px,1.6vw,24px);row-gap:var(--e-1);max-width:64rem}
+.sabores li{display:inline-flex;align-items:center;gap:clamp(14px,1.6vw,24px);font-family:var(--f-titulo);font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem);line-height:1.35;white-space:nowrap;color:var(--oliva)}
+.sabores li:not(:last-child)::after{content:"";flex:none;width:.7em;height:.5em;background-color:var(--folha);-webkit-mask:var(--folhinha) center/contain no-repeat;mask:var(--folhinha) center/contain no-repeat}
+.letreiro{--folhinha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 4 50 36'%3E%3Cpath d='M30 34C18 30 14 16 22 6c10 6 12 20 8 28Z'/%3E%3Cpath d='M32 36c4-12 18-16 28-8-6 10-20 12-28 8Z'/%3E%3C/svg%3E")}
 
 /* 3. cardápio: foto fixa + lista */
 .cd{padding-top:var(--pad);background:var(--acucar)}
@@ -132,6 +129,7 @@ body.no-heroi .whats{opacity:0;translate:0 12px;pointer-events:none;visibility:h
 .precos li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e-2);padding:14px 0;border-bottom:1px solid var(--linha);font-size:var(--t-5)}
 .precos b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cd-preco{font-weight:700;color:var(--folha-escura)}
+.cd-pedir{justify-self:start;margin-top:var(--e-2)}
 
 /* 4. do forno ao laço: seção escura, fileira horizontal */
 .hz{background:var(--oliva);color:var(--acucar);padding-block:var(--pad)}
@@ -168,6 +166,7 @@ body.escuro .hz{color:var(--acucar)}
 
 /* 7. galeria em masonry */
 .galeria{padding-block:var(--pad);background:var(--acucar)}
+.bento-sec+.galeria{padding-top:0} /* mesmo fundo do bento: sem padding dobrado */
 .gl{columns:2;column-gap:var(--gap);padding-inline:var(--m)}
 .gl li{break-inside:avoid;margin-bottom:var(--gap)}
 .gl-i{position:relative;display:block;width:100%;padding:0;border:0;border-radius:var(--raio-m);overflow:hidden;background:var(--manteiga);cursor:zoom-in;box-shadow:var(--sombra-1);transition:box-shadow var(--t-cor)}
@@ -206,7 +205,8 @@ body.escuro .hz{color:var(--acucar)}
 .ct select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A3923' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px;padding-right:46px;cursor:pointer}
 .ct input:hover,.ct select:hover{border-color:var(--folha-escura)}
 .ct input:focus-visible,.ct select:focus-visible{outline:none;border-color:var(--oliva);box-shadow:0 0 0 3px color-mix(in srgb,var(--folha) 45%,transparent)}
-.ct input[aria-invalid=true]{border-color:var(--oliva);border-width:2px}
+.ct :is(input,select)[aria-invalid=true]{border-color:var(--oliva);border-width:2px}
+.dica{margin-top:var(--e-1);font-size:.9rem;color:var(--tinta-suave)}
 .ct .bt{width:100%;margin-top:var(--e-1)}
 .aviso{font-size:.95rem;font-weight:700;background:var(--creme);border-radius:var(--raio-s);padding:10px 14px}
 .aviso:empty{display:none}
@@ -294,12 +294,6 @@ body.escuro .hz{color:var(--acucar)}
 html.io .rev:not(.vis){opacity:0;translate:0 24px}
 html.io .rev{transition:opacity .7s var(--suave),translate .7s var(--suave)}
 
-@media (prefers-reduced-motion:no-preference){
-  .lt{animation:lt 60s linear infinite}
-  .letreiro:hover .lt,.parado .lt{animation-play-state:paused}
-}
-@keyframes lt{to{translate:-50% 0}}
-
 /* ---------- celular ---------- */
 @media (max-width:960px){
   .nav-l{display:none;position:absolute;left:var(--m);right:var(--m);top:calc(100% + 8px);flex-direction:column;gap:2px;margin:0;padding:var(--e-1);background:var(--acucar);border-radius:var(--raio-m);box-shadow:var(--sombra-2)}
@@ -316,7 +310,6 @@ html.io .rev{transition:opacity .7s var(--suave),translate .7s var(--suave)}
   .lb-ant,.lb-prox{top:auto;bottom:var(--e-3);translate:none}
   .lb-ant{left:calc(50% - 60px)}
   .lb-prox{right:calc(50% - 60px)}
-  .letreiro{padding-right:var(--e-2)}
   .rod nav{margin-top:var(--e-2)}
   /* no celular o texto do bento vai para baixo da foto, sem cobri-la */
   .b-grande,.b-cafe{aspect-ratio:auto;background:var(--creme)}
@@ -331,4 +324,25 @@ html.io .rev{transition:opacity .7s var(--suave),translate .7s var(--suave)}
   .rev{opacity:1!important;translate:none!important}
   .hz-trilho{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));overflow:visible;width:auto}
   .hz-card{width:auto}
+}
+
+/* ---------- destaque de Natal (.dn-) e pílula do menu ---------- */
+.nav-l a.nav-natal{background:var(--vinho-claro);color:var(--vinho)}
+.nav-l a.nav-natal:hover{background:color-mix(in srgb,var(--vinho) 12%,var(--vinho-claro))}
+.dn{background:var(--vinho);color:var(--acucar);padding-block:clamp(64px,10vw,128px)}
+.dn :focus-visible{outline-color:var(--acucar)}
+.dn-g{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--e-5);padding-inline:var(--m)}
+.dn-t{display:grid;gap:var(--e-3);align-content:center;justify-items:start}
+.dn h2 em{color:var(--vinho-claro)}
+.dn .lead{color:var(--vinho-claro)}
+.dn-bt{width:100%;background:var(--acucar);color:var(--vinho-escuro);box-shadow:var(--sombra-2)}
+.dn-bt:hover{background:var(--vinho-claro)}
+.dn-nota{margin-top:calc(var(--e-1) - var(--e-3));font-size:.95rem;color:var(--vinho-claro);max-width:44ch}
+.dn-fotos{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--e-2);aspect-ratio:5/4}
+.dn-fotos img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--raio-l);background:var(--vinho-escuro);outline:1px solid color-mix(in srgb,var(--acucar) 14%,transparent);outline-offset:-1px}
+.dn-fotos .dn-f1{grid-row:1/3;border-radius:var(--raio-pilula) var(--raio-pilula) var(--raio-l) var(--raio-l);box-shadow:var(--sombra-2)}
+@media (min-width:761px){
+  .dn-g{grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center}
+  .dn-bt{width:auto}
+  .dn-fotos{aspect-ratio:4/5}
 }

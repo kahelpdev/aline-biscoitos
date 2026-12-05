@@ -1,4 +1,4 @@
-// Comportamento da página: menu, galeria, formulário, letreiro, fade de cor, cardápio fixo e fallback do movimento. Sem dependências.
+// Comportamento da página: menu, galeria, formulário, fade de cor, cardápio fixo e fallback do movimento. Sem dependências.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -39,16 +39,25 @@
     });
   }
 
+  // WhatsApp: todo link wa.me abre com a mensagem pronta (sem JS, abre sem texto)
+  $$('a[href^="https://wa.me/"]').forEach((a) => {
+    const texto = a.dataset.pedir ? `Olá, Aline! Vi no site e quero encomendar: ${a.dataset.pedir}` : "Olá, Aline! Vi o site e quero fazer um pedido.";
+    a.href = `${a.href.split("?")[0]}?text=${encodeURIComponent(texto)}`;
+  });
+
+  // data para receber: a partir de hoje, no fuso do navegador ("sv-SE" dá AAAA-MM-DD local; toISOString usaria UTC)
+  $$('input[type="date"]').forEach((d) => { d.min = new Date().toLocaleDateString("sv-SE"); });
+
   // formulário: abre WhatsApp (só dígitos) ou e-mail com a mensagem pronta; nada é guardado aqui
   $$("form[data-destino]").forEach((f) => f.addEventListener("submit", (e) => {
     e.preventDefault();
     const aviso = $("[role=status]", f), campos = $$("input,select", f);
     campos.forEach((c) => c.removeAttribute("aria-invalid"));
-    const faltou = $$("[required]", f).find((c) => !c.value.trim() || !c.checkValidity());
+    const faltou = campos.find((c) => (c.required && !c.value.trim()) || !c.checkValidity());
     if (faltou) {
       faltou.setAttribute("aria-invalid", "true");
       faltou.focus();
-      aviso.textContent = `Preencha o campo ${faltou.labels[0].textContent.trim()} para enviar o pedido.`;
+      aviso.textContent = faltou.dataset.erro || `Preencha o campo ${faltou.labels[0].textContent.trim()} para enviar o pedido.`;
       return;
     }
     const linhas = campos.filter((c) => c.value.trim()).map((c) => `${c.labels[0].textContent.trim()}: ${c.value.trim()}`);
@@ -56,13 +65,6 @@
     const url = /^\d{10,15}$/.test(d) ? `https://wa.me/${d}?text=${encodeURIComponent(texto)}` : `mailto:${d}?subject=${encodeURIComponent(document.title)}&body=${encodeURIComponent(texto)}`;
     open(url, "_blank", "noopener");
     aviso.textContent = "A conversa abriu no WhatsApp com o seu pedido. Falta só enviar.";
-  }));
-
-  // letreiro: pausa e retoma pelo botão
-  $$("[data-pausa]").forEach((b) => b.addEventListener("click", () => {
-    const p = b.closest(".letreiro").classList.toggle("parado");
-    b.setAttribute("aria-pressed", String(p));
-    b.setAttribute("aria-label", p ? "Retomar o movimento" : "Pausar o movimento");
   }));
 
   // fade de cor: o fundo vira oliva quando a seção escura passa pelo meio da tela
@@ -76,10 +78,15 @@
     escuras.forEach((s) => io.observe(s));
   }
 
-  // CTA flutuante some enquanto o herói (que já tem o botão) está na tela
-  const heroi = $(".heroi");
-  if (heroi && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => document.body.classList.toggle("no-heroi", e.isIntersecting), { threshold: 0.35 }).observe(heroi);
+  // CTA flutuante some enquanto o herói ou o formulário (que já têm o botão) estão na tela
+  const comBotao = $$(".heroi, #contato .ct"); // o form, não a seção: no celular a seção é alta demais para 35% caber na tela
+  if (comBotao.length && "IntersectionObserver" in window) {
+    const vistos = new Set();
+    const io = new IntersectionObserver((ents) => {
+      ents.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)));
+      document.body.classList.toggle("no-heroi", vistos.size > 0);
+    }, { threshold: 0.35 });
+    comBotao.forEach((s) => io.observe(s));
   }
 
   // cardápio: a foto fixa troca conforme o grupo que está no meio da tela
